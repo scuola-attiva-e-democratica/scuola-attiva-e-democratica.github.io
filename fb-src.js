@@ -68,10 +68,47 @@ onAuthStateChanged(auth,async u=>{
   if(u&&owner)deleteDoc(doc(db,'users',u.uid)).catch(()=>{});
   if(u&&!owner){try{const s=await getDoc(doc(db,'users',u.uid));cls=s.exists()?s.data().cls:null;ind=s.exists()?(s.data().ind||null):null}catch(e){console.warn(e)}
     if(!cls)openCls();else if(LICEO.includes(cls)&&!ind)openInd()}
-  authed=true;acct();all();$('adminBox').hidden=!admin;if(admin)stats();adminsUI();
+  authed=true;acct();all();$('adminBox').hidden=!admin;if(admin){stats();dispAdm()}adminsUI();helpMe();
 });
+/* ---------- dispense: chi si offre e segnalazioni ---------- */
+const HMAT=c=>{const y=+c[0],l=['Italiano','Latino'];if(ind!=='S')l.push('Greco');l.push(...(y<=2?['Geostoria']:['Storia','Filosofia']),'Matematica','Fisica','Scienze','Inglese',"Storia dell'arte",'Potenziamento');return l};
+let helpDoc=null;
+async function helpMe(){const p=$('helpMe');if(!p)return;helpDoc=null;p.textContent='';
+  if(!user||owner)return;try{const d=await getDoc(doc(db,'helpers',user.uid));if(d.exists()){helpDoc=d.data();p.innerHTML=`Ti sei offerto per: <b>${esc(helpDoc.mat.join(', '))}</b>. Ti scriviamo noi.`;$('helpBtn').textContent='Modifica'}else $('helpBtn').textContent='Mi offro'}catch(e){console.warn(e)}}
+async function needMe(){if(!user){toast('Accedi con Google: ci vuole un tocco.');await login();return false}
+  if(owner){toast('Con l\'account dei rappresentanti non si può: entra con il tuo account personale.');return false}if(!cls){openCls();return false}if(LICEO.includes(cls)&&!ind){openInd();return false}return true}
+$('helpBtn').onclick=async()=>{if(!await needMe())return;if(!LICEO.includes(cls))return toast('Per ora le dispense sono per il liceo.');
+  const had=new Set(helpDoc?helpDoc.mat:[]);$('helpMat').innerHTML=HMAT(cls).map(m=>`<label><input type="checkbox" value="${esc(m)}"${had.has(m)?' checked':''}> ${esc(m)}</label>`).join('');
+  $('helpOff').hidden=!helpDoc;$('helpDlg').showModal()};
+$('helpDlg').addEventListener('close',async()=>{if($('helpDlg').returnValue!=='ok')return;
+  const mat=[...$('helpMat').querySelectorAll('input:checked')].map(i=>i.value);if(!mat.length)return toast('Scegli almeno una materia.');
+  const d={cls,mat,email:user.email,at:serverTimestamp()};if(ind)d.ind=ind;
+  try{await setDoc(doc(db,'helpers',user.uid),d);toast('Grazie! I rappresentanti ti scrivono per darti accesso alla cartella.');helpMe()}catch(e){fail(e)}});
+$('helpOff').onclick=async()=>{$('helpDlg').close();if(!await ask('Ritiri la tua disponibilità?','Puoi sempre offrirti di nuovo.','Ritira',true))return;
+  try{await deleteDoc(doc(db,'helpers',user.uid));toast('Fatto.');helpMe()}catch(e){fail(e)}};
+$('repBtn').onclick=async()=>{if(!await needMe())return;const D=window.SAD_DISP&&window.SAD_DISP();const fs=D?D.files:[];
+  if(!fs.length)return toast('Le dispense non si sono ancora caricate: riprova tra un attimo.');
+  const seen=new Set();$('repFile').innerHTML='<option value="">Scegli…</option>'+fs.filter(f=>{if(seen.has(D.mat(f)+f.n))return false;seen.add(D.mat(f)+f.n);return true})
+    .map(f=>`<option value="${esc(D.mat(f)+'|'+f.n)}">${esc(D.mat(f)+' · '+D.title(f.n))}</option>`).join('');
+  $('repTxt').value='';$('repDlg').dataset.p=D.cls+' · '+D.ind;$('repDlg').showModal()};
+$('repDlg').addEventListener('close',async()=>{if($('repDlg').returnValue!=='ok')return;const v=$('repFile').value,t=$('repTxt').value.trim();
+  if(!v||t.length<3)return toast('Scegli la dispensa e scrivi cosa non va.');const[m,n]=v.split('|');
+  try{await addDoc(collection(db,'reports'),{f:n.slice(0,200),p:($('repDlg').dataset.p+' · '+m).slice(0,120),t:t.slice(0,600),uid:user.uid,at:serverTimestamp()});toast('Grazie, lo correggiamo.')}catch(e){fail(e)}});
+async function dispAdm(){const box=$('dispAdm');if(!box)return;box.innerHTML='<p class="meta">Carico le dispense…</p>';
+  try{const[h,r]=await Promise.all([getDocs(collection(db,'helpers')),getDocs(query(collection(db,'reports'),orderBy('at','desc')))]);
+    const by={};h.docs.forEach(d=>{const x=d.data(),k=LBL[x.cls]+(x.ind?' '+IND[x.ind]:'');(by[k]=by[k]||[]).push(x)});
+    const ks=Object.keys(by).sort();
+    box.innerHTML=`<p class="h5">Dispense: chi si offre per caricare gli appunti</p>
+      <p class="meta" style="margin:6px 0 14px">Condividi con loro la cartella «Carica qui le foto degli appunti» della loro classe (dal Drive «Appunti Ficino»). Se è una classe nuova, prima va creata la sua cartella.</p>
+      ${ks.length?ks.map(k=>`<p style="margin-top:12px"><b>${esc(k)}</b> · ${by[k].length}</p><ul class="adl">${by[k].map(x=>`<li><span>${esc(x.email)}<br><small class="meta">${esc(x.mat.join(', '))}</small></span></li>`).join('')}</ul>`).join('')
+        +`<button class="btn sm ghost" type="button" id="hCopy" style="margin-top:12px">Copia tutte le email</button>`:'<p class="meta">Ancora nessuno.</p>'}
+      <p class="h5" style="margin-top:28px">Segnalazioni di errori</p>
+      ${r.docs.length?`<ul class="adl">${r.docs.map(d=>{const x=d.data();return`<li><span><b>${esc(x.f)}</b><br><small class="meta">${esc(x.p)}${x.at?' · '+x.at.toDate().toLocaleDateString('it-IT'):''}</small><br>${esc(x.t)}</span><button class="btn sm ghost" type="button" data-rdel="${d.id}">Risolta</button></li>`}).join('')}</ul>`:'<p class="meta" style="margin-top:6px">Nessuna segnalazione.</p>'}`;
+    const hc=$('hCopy');if(hc)hc.onclick=()=>navigator.clipboard.writeText(h.docs.map(d=>d.data().email).join(', ')).then(()=>toast('Email copiate.'),()=>toast('Non riesco a copiare.'));
+    box.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{try{await deleteDoc(doc(db,'reports',b.dataset.rdel));dispAdm()}catch(e){fail(e)}});
+  }catch(e){console.warn(e);box.innerHTML='<p class="meta">Le dispense nel pannello compaiono quando sono pubblicate le regole nuove del database.</p>'}}
 const G='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.5-9.5 6.5-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>';
-function acct(){setup();
+function acct(){setup();try{if(localStorage.getItem('sadCls')!==(cls||'')||localStorage.getItem('sadInd')!==(ind||'')){localStorage.setItem('sadCls',cls||'');localStorage.setItem('sadInd',ind||'');window.dispatchEvent(new Event('sad:me'))}}catch(_){}
   const b=$('lBtn').querySelector('span');
   if(!user){b.textContent='Accedi';$('acct').innerHTML=`<p class="h5">Accedi con Google</p><p class="meta" style="margin-top:8px">Serve per votare e firmare le proposte, una volta a testa. Basta il tuo account Google personale: sul sito non compaiono né il tuo nome né la tua email.</p><button class="gbtn on" data-login>${G}Accedi con Google</button>`;return}
   b.textContent=(user.displayName||'Account').split(' ')[0];

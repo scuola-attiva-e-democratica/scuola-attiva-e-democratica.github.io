@@ -72,6 +72,31 @@ service cloud.firestore {
     }
 
     // Statistiche anonime per il pannello: un documento per telefono o computer, senza nomi né email.
+    // Dispense: chi si offre per caricare le foto degli appunti. L&#x27;email la vedono solo i rappresentanti,
+    // per dare accesso alla cartella privata. La classe deve essere quella del profilo.
+    match /helpers/{uid} {
+      allow read: if admin() || (signedIn() &amp;&amp; request.auth.uid == uid);
+      allow create, update: if verified() &amp;&amp; request.auth.uid == uid &amp;&amp; !owner()
+        &amp;&amp; request.resource.data.keys().hasOnly([&#x27;cls&#x27;,&#x27;ind&#x27;,&#x27;mat&#x27;,&#x27;email&#x27;,&#x27;at&#x27;])
+        &amp;&amp; request.resource.data.cls == me().cls
+        &amp;&amp; request.resource.data.get(&#x27;ind&#x27;, null) == me().get(&#x27;ind&#x27;, null)
+        &amp;&amp; request.resource.data.email == request.auth.token.email
+        &amp;&amp; request.resource.data.mat is list &amp;&amp; request.resource.data.mat.size() &gt;= 1 &amp;&amp; request.resource.data.mat.size() &lt;= 20
+        &amp;&amp; request.resource.data.at == request.time;
+      allow delete: if admin() || (signedIn() &amp;&amp; request.auth.uid == uid);
+    }
+    // Dispense: segnalazioni di errori, le leggono solo i rappresentanti.
+    match /reports/{r} {
+      allow create: if signedIn() &amp;&amp; !owner()
+        &amp;&amp; request.resource.data.keys().hasOnly([&#x27;f&#x27;,&#x27;p&#x27;,&#x27;t&#x27;,&#x27;uid&#x27;,&#x27;at&#x27;])
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.f is string &amp;&amp; request.resource.data.f.size() &lt;= 200
+        &amp;&amp; request.resource.data.p is string &amp;&amp; request.resource.data.p.size() &lt;= 120
+        &amp;&amp; request.resource.data.t is string &amp;&amp; request.resource.data.t.size() &gt;= 3 &amp;&amp; request.resource.data.t.size() &lt;= 600
+        &amp;&amp; request.resource.data.at == request.time;
+      allow read, delete: if admin();
+    }
+
     match /devices/{d} {
       allow create, update: if request.resource.data.keys().hasOnly([&#x27;app&#x27;,&#x27;notif&#x27;,&#x27;in&#x27;,&#x27;cls&#x27;,&#x27;at&#x27;])
         &amp;&amp; request.resource.data.app is bool &amp;&amp; request.resource.data.notif is bool &amp;&amp; request.resource.data.in is bool

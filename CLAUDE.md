@@ -33,3 +33,10 @@ Ogni push su `main` va online in circa un minuto. Il proprietario scrive in ital
 
 ## Prima di pubblicare
 Controllare le pagine da telefono (360 px) e computer, tema chiaro e scuro, senza errori in console né scorrimento orizzontale.
+
+## Dispense (pagina #dispense)
+- Fonte: cartella pubblica «Dispense pronte» del Drive «Appunti Ficino» (id 11j20ohk15lTMcixI0edMsTo0CvqqEOym). Struttura: Classe > Classico|Scientifico > Materia (> Potenziamento > lingua) > "NN - Argomento.pdf", materiali collegati "NNb - ...".
+- `dispense.json` è generato da `.github/workflows/dispense.yml` (ogni ora, 6-21 UTC) con `dispense/aggiorna.mjs`, che usa il segreto FIREBASE_SA con scope drive.readonly. Legge SOLO la cartella pubblica: le cartelle private (foto, gestione) non vanno mai linkate né elencate.
+- Le dispense non dicono chi le ha scritte: non mostrare mai autori o proprietari dei file.
+- Firestore: `helpers/{uid}` (chi si offre per caricare gli appunti: cls, ind, mat, email; lo leggono solo gli admin) e `reports/{id}` (segnalazioni di errori, solo admin). Nel pannello: box #dispAdm.
+- Attenzione ai nomi di classe CSS: `.top` è l'header del sito, `.vote` la fascia del Programma. Le classi della pagina dispense iniziano con d (dtop, dnew, dq, dbar).

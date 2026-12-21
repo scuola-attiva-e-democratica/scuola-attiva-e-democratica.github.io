@@ -1,0 +1,36 @@
+# Dispense: legge la cartella pubblica «Dispense pronte» del Drive e aggiorna la pagina Dispense del sito.
+# Gira ogni ora di giorno; si può lanciare anche a mano: Actions → Dispense → Run workflow.
+name: Dispense
+on:
+  schedule:
+    - cron: '23 6-21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dispense
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepara
+        run: npm install --prefix dispense --no-save --no-audit --no-fund google-auth-library@9
+      - name: Leggi il Drive
+        run: node dispense/aggiorna.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+      - name: Pubblica se è cambiato qualcosa
+        run: |
+          if ! git diff --quiet -- dispense.json; then
+            git config user.name "scuola-attiva-e-democratica"
+            git config user.email "rappresentanti.ficino@gmail.com"
+            git add dispense.json
+            git commit -m "Dispense aggiornate dal Drive"
+            git push
+          fi

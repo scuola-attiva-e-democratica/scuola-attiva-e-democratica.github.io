@@ -17,7 +17,7 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://scuola-attiva-e-democratica.github.io/">
-<meta name="sad-version" content="20261219163715">
+<meta name="sad-version" content="20261221123945">
 <meta name="description" content="Lo spazio digitale degli studenti del Marsilio Ficino di Figline e Incisa Valdarno: votazioni, proposte, giornale, eventi e il programma dei rappresentanti.">
 <meta name="theme-color" content="#0066CC">
 <link rel="manifest" href="manifest.webmanifest">
@@ -257,6 +257,50 @@ footer .fine{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px
 .toc h3{font:700 14px/1.2 Montserrat,sans-serif;color:var(--violet);letter-spacing:0;margin:22px 0 6px}
 .toc h3:first-child{margin-top:0}
 .toc p{font-size:16px;padding:4px 0}
+.dbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.seg{display:inline-flex;background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg:empty{display:none}
+.seg button{font:600 15px/1 "Open Sans",sans-serif;border:0;background:none;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.dq{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;color:var(--mute);min-height:48px}
+.dq input{flex:1;border:0;background:none;font:16px "Open Sans",sans-serif;color:var(--ink);outline:none;min-width:0;padding:12px 0}
+.dq:focus-within{border-color:var(--blue)}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:-8px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mchips::-webkit-scrollbar{display:none}
+.mchips button{flex:none;font:600 14px/1 "Open Sans",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}
+.mchips button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+#dCount:empty{display:none}#dCount{margin:-4px 0 16px}
+.dnew{background:var(--alt);border-radius:16px;padding:18px 20px;margin-bottom:28px}
+.dnew ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.dnew a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;text-decoration:none;color:var(--ink);padding:6px 0;border:0!important}
+.dnew a small{grid-column:1/-1}
+.dnew a b{font-weight:600}.dnew a:hover b{color:var(--link)}
+.dnew small{color:var(--violet);font-weight:700;font-size:12px;white-space:nowrap}
+.mats{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));align-items:start}
+.mat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.mat-h h3{font:700 20px/1.25 Montserrat,sans-serif;color:var(--head);margin:0}
+.mat-h h3 small{display:block;font:600 12px/1.4 "Open Sans",sans-serif;color:var(--violet);text-transform:uppercase;letter-spacing:.06em}
+.tops{list-style:none;margin:0;padding:0}
+.tops>li{border-top:1px solid var(--line);padding:10px 0}
+.tops>li:first-child{border-top:0}
+.dtop{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink)}
+.dtop .no{font:700 13px/1 Montserrat,sans-serif;color:var(--blue);min-width:22px}
+.dtop .tt{font-weight:600;line-height:1.35}
+.dtop:hover .tt{color:var(--link);text-decoration:underline}
+.dtop .sz,.x small{font-size:12px;color:var(--mute);white-space:nowrap}
+.xs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 32px}
+.x{display:inline-flex;gap:6px;align-items:baseline;font-size:14px;text-decoration:none;color:var(--ink);background:var(--alt);border-radius:999px;padding:5px 12px}
+.x:hover{color:var(--link)}
+.dnote{margin-top:28px;text-align:center}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chk label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+.chk input{accent-color:var(--blue)}
+.dlgb{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.fl{display:grid;gap:6px;font-weight:600;font-size:15px;margin:14px 0}
+.fl select,.fl textarea{font:16px "Open Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.lk{background:none;border:0;color:var(--link);text-decoration:underline;font-size:14px;margin-top:12px;cursor:pointer;padding:4px 0}
+@media(max-width:640px){.seg button{padding:10px 13px;font-size:14px}.mat{padding:16px}.xs{margin-left:0}}
 .toc p small{color:var(--mute);font-size:14px}
 .tocmore{display:none}
 @media(max-width:640px){.toc.fold>div:nth-child(n+4){display:none}.toc.fold+.tocmore{display:inline-flex;margin-top:18px}}
@@ -414,6 +458,7 @@ h1,h2,h3,h4,.h5,.sub,.lead,q,cite{text-wrap:balance}p,li{text-wrap:pretty}
       <a href="#home">Home</a>
       <a href="#votazioni">Votazioni Online</a>
       <a href="#proposte">Proposte degli Studenti</a>
+      <a href="#dispense">Dispense</a>
       <a href="#giornale">Giornale degli Studenti</a>
       <a href="#eventi">Eventi e Notizie</a>
       <a href="#programma">Il Programma</a>
@@ -512,6 +557,7 @@ h1,h2,h3,h4,.h5,.sub,.lead,q,cite{text-wrap:balance}p,li{text-wrap:pretty}
       <div class="center"><h2>Pannello dei rappresentanti</h2><p class="lead">Lo vedete solo voi, con l'account dei rappresentanti. Chiudere, riaprire ed eliminare si fa dai pulsanti sotto ogni votazione e proposta.</p><p style="margin-top:16px"><a class="btn sm v" href="locandina.html" target="_blank" rel="noopener">Locandina con QR code da stampare</a></p></div>
       <div class="paper" id="admins" hidden style="margin-top:32px;max-width:720px;margin-inline:auto"></div>
       <div class="paper" id="stats" style="margin-top:32px;max-width:720px;margin-inline:auto"></div>
+      <div class="paper" id="dispAdm" style="margin-top:32px;max-width:720px;margin-inline:auto"></div>
       <form class="paper form" id="newPoll" style="margin-top:32px;max-width:720px;margin-inline:auto">
         <p class="h5">Apri una nuova votazione</p>
         <div class="qk"><span class="meta">Parti da un modello:</span><button type="button" class="chip" data-tpl="sino">Sì o no</button><button type="button" class="chip" data-tpl="film">Cineforum</button><button type="button" class="chip" data-tpl="prio">Priorità del programma</button></div>
@@ -573,6 +619,37 @@ h1,h2,h3,h4,.h5,.sub,.lead,q,cite{text-wrap:balance}p,li{text-wrap:pretty}
         <div class="step" style="text-align:center"><p style="font:800 clamp(44px,6vw,64px)/1 Montserrat,sans-serif;color:var(--blue)" id="propCount">0</p><p class="h5" style="margin-top:8px">proposte online</p><p>la prima può essere la tua</p></div>
       </div>
       <p class="note center">Si firma qui sul sito oppure su carta, all'intervallo e mai durante le lezioni. Chi ha firmato non compare da nessuna parte: si conta solo quante firme arrivano da ogni classe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DISPENSE -->
+<section class="view" id="v-dispense" hidden>
+  <div class="strip"><div class="art" data-art="waves"></div><div class="shade"></div>
+    <div class="in"><h1>Dispense</h1><p class="sub">Gli appunti presi in classe, trasformati in dispense ordinate per materia e argomento.</p></div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="dbar">
+        <div class="seg" id="dCls" role="group" aria-label="Classe"></div>
+        <div class="seg" id="dInd" role="group" aria-label="Indirizzo"></div>
+        <label class="dq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dQ" type="search" placeholder="Cerca un argomento (es. Hegel)" aria-label="Cerca nelle dispense" autocomplete="off"></label>
+      </div>
+      <div class="mchips" id="dMatF" role="group" aria-label="Materia"></div>
+      <p class="meta" id="dCount" aria-live="polite"></p>
+      <div id="dNew"></div>
+      <div class="mats" id="dMats"><p class="meta">Carico le dispense…</p></div>
+      <p class="meta dnote">Le dispense nascono dagli appunti degli studenti: possono contenere errori e non sostituiscono il libro né le spiegazioni dei prof. Se trovi un errore, <a href="#" id="repLink">segnalacelo</a>.</p>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <div class="center"><h2>Dai una mano</h2><p class="lead">Le dispense crescono grazie a chi fotografa i propri appunti. Le dispense non riportano mai chi li ha scritti.</p></div>
+      <div class="grid" style="margin-top:40px">
+        <div class="paper"><p class="h5">Carica i tuoi appunti</p><p style="font-size:16px;margin:10px 0 18px">Prendi appunti ordinati in qualche materia? Offriti: ti diamo accesso alla cartella dove caricare le foto dopo le lezioni.</p><button class="btn" type="button" id="helpBtn">Mi offro</button><p class="meta" id="helpMe" style="margin-top:12px"></p></div>
+        <div class="paper"><p class="h5">Le dispense per la tua classe</p><p style="font-size:16px;margin:10px 0 18px">Per ora ci sono quelle della 5ª liceo. Quando nella tua classe qualcuno si offre di caricare gli appunti, apriamo le cartelle anche per voi.</p><p class="meta">Basta offrirsi qui accanto: chi si offre per una classe nuova la fa partire.</p></div>
+        <div class="paper"><p class="h5">Hai trovato un errore?</p><p style="font-size:16px;margin:10px 0 18px">Una data sbagliata, un passaggio che non torna, una pagina illeggibile: dicci dove e lo correggiamo.</p><button class="btn ghost" type="button" id="repBtn">Segnala un errore</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -677,6 +754,8 @@ h1,h2,h3,h4,.h5,.sub,.lead,q,cite{text-wrap:balance}p,li{text-wrap:pretty}
   </div>
   <div class="vote"><h2>Lista <span>Ficino 100</span></h2><p>La lista che guarda al futuro</p></div>
 </section>
+<dialog id="helpDlg"><form id="helpForm" method="dialog"><p class="h5">Per quali materie?</p><p class="meta" style="margin-top:6px">Scegli quelle in cui prendi appunti completi. La tua email la vedono solo i rappresentanti, per darti accesso alla cartella delle foto.</p><div class="chk" id="helpMat"></div><div class="dlgb"><button class="btn ghost sm" value="cancel" formnovalidate>Annulla</button><button class="btn sm" value="ok" id="helpGo">Mi offro</button></div><button class="lk" type="button" id="helpOff" hidden>Ritira la mia disponibilità</button></form></dialog>
+<dialog id="repDlg"><form id="repForm" method="dialog"><p class="h5">Segnala un errore</p><label class="fl">Quale dispensa?<select id="repFile" required></select></label><label class="fl">Cosa non va?<textarea id="repTxt" rows="4" maxlength="600" required placeholder="Per esempio: a pagina 3 la data della battaglia è sbagliata"></textarea></label><p class="meta">La leggono solo i rappresentanti. Non compare il tuo nome.</p><div class="dlgb"><button class="btn ghost sm" value="cancel" formnovalidate>Annulla</button><button class="btn sm" value="ok">Invia</button></div></form></dialog>
 <dialog id="clsDlg"><p class="h5">In che classe sei?</p><p class="meta">Serve per votare solo dove devi. <b>Si sceglie una volta sola</b>: se sbagli, scrivi ai rappresentanti.</p><div id="clsGrid" class="chks"></div><div id="indBox" hidden><p class="meta" id="indQ" style="margin:16px 0 8px"><b>Classico o scientifico?</b></p><div id="indGrid" class="chks"><button type="button" class="chip" data-i="C">Classico</button><button type="button" class="chip" data-i="S">Scientifico</button></div></div><div class="dlgb"><button class="btn" id="clsGo" disabled>Conferma</button><button class="lnk" id="clsLater">Più tardi</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="instSheet" class="sheet" role="dialog" aria-labelledby="instT" hidden>
@@ -690,7 +769,7 @@ h1,h2,h3,h4,.h5,.sub,.lead,q,cite{text-wrap:balance}p,li{text-wrap:pretty}
   <div class="wrap">
     <div><b style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>Scuola Attiva e Democratica</b><p style="margin-top:8px;font-size:16px">Il sito dei rappresentanti degli studenti del Marsilio Ficino.</p>
       <div class="lst"><img src="logo-s.webp" alt="" width="128" height="118"><span>Rappresentanti 2026/2027:<br>Lista Ficino 100</span></div></div>
-    <div><b>Sezioni</b><a href="#votazioni">Votazioni Online</a><a href="#proposte">Proposte degli Studenti</a><a href="#giornale">Giornale degli Studenti</a><a href="#eventi">Eventi e Notizie</a><a href="#programma">Il Programma</a><a href="#contatti">Contatti</a></div>
+    <div><b>Sezioni</b><a href="#votazioni">Votazioni Online</a><a href="#proposte">Proposte degli Studenti</a><a href="#dispense">Dispense</a><a href="#giornale">Giornale degli Studenti</a><a href="#eventi">Eventi e Notizie</a><a href="#programma">Il Programma</a><a href="#contatti">Contatti</a></div>
     <div><b>Istituto Paritario Marsilio Ficino</b><p style="font-size:16px;margin-top:8px">Piazza San Francesco d'Assisi 10<br>50063 Figline e Incisa Valdarno (FI)</p><a href="tel:+390559153800">Segreteria 055 9153800</a><a href="https://istitutomarsilioficino.edu.it/" target="_blank" rel="noopener">istitutomarsilioficino.edu.it</a><a href="https://www.instagram.com/istitutoficino/" target="_blank" rel="noopener">Instagram @istitutoficino</a></div>
   </div>
   <p class="fine">Sito curato dai rappresentanti degli studenti: non è il sito ufficiale della scuola. Fondata nel 1926, la nostra scuola compie cento anni.</p>
@@ -699,6 +778,7 @@ h1,h2,h3,h4,.h5,.sub,.lead,q,cite{text-wrap:balance}p,li{text-wrap:pretty}
 <script>
 {
 const IC={
+book:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/></svg>',
 paper:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>',
 vote:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16v7H4z"/><path d="M7 13V4h10v9"/><path d="m9.5 8.5 2 2 3.5-4"/></svg>',
 bulb:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
@@ -759,6 +839,7 @@ document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=art(el.dataset.
 const FEATS=[
  ['vote','Votazioni Online','Cineforum, priorità del programma e le scelte che riguardano tutti: un voto a testa, dal telefono, in un tocco.','#votazioni','Vai alle votazioni','fVot'],
  ['bulb','Proposte degli Studenti','Hai un\'idea? Scrivila qui o sul foglietto verde in bacheca. Con 30 firme il Consiglio d\'istituto deve risponderti entro 30 giorni.','#proposte','Proponi o firma','fProp'],
+ ['book','Dispense','Gli appunti della classe trasformati in dispense ordinate, materia per materia. Per studiare durante l\'anno e ripassare per la maturità.','#dispense','Apri le dispense',''],
  ['paper','Giornale degli Studenti','«I giardini di Kensington», il periodico degli studenti: leggi l\'ultimo numero e scrivi per il prossimo.','#giornale','Leggi il giornale','']];
 /* stato di ogni punto: ok = fatto, wip = in corso, todo = da avviare */
 const PROG=[
@@ -887,7 +968,7 @@ $('pleg').innerHTML=`<span><b>${cnt.ok}</b> fatti</span><span><b>${cnt.wip}</b> 
 /* ---------- ricerca ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\*/g,'');
 const IDX=[
- ...['home|Home','votazioni|Votazioni Online','proposte|Proposte degli Studenti','giornale|Giornale degli Studenti','eventi|Eventi e Notizie','contatti|Contatti','programma|Il Programma'].map(p=>{const[h,t]=p.split('|');return{t,k:'Pagina',h}}),
+ ...['home|Home','votazioni|Votazioni Online','proposte|Proposte degli Studenti','dispense|Dispense','giornale|Giornale degli Studenti','eventi|Eventi e Notizie','contatti|Contatti','programma|Il Programma'].map(p=>{const[h,t]=p.split('|');return{t,k:'Pagina',h}}),
  {t:'23 dicembre: spettacolo, pranzo di Natale e tombola',k:'Evento',h:'eventi',x:'San Francesco teatro pranzo 10 euro tombola cartella concorso classe più bella giuria'},
  ...EVENTS.map(e=>({t:e.t,k:'Evento',h:'eventi',x:e.x+' '+e.w})),
  ...NEWS.map(e=>({t:e.t,k:'Notizia',h:'eventi',x:e.x})),
@@ -901,8 +982,69 @@ const IDX=[
 const q=$('q'),res=$('res');
 const search=()=>{const v=norm(q.value.trim());if(!v){res.innerHTML='';return}
  const words=v.split(/\s+/),hits=IDX.filter(o=>words.every(w=>o.s.includes(w))).slice(0,8);
- res.innerHTML=hits.length?hits.map(o=>`<li><a href="#${o.h}"><b>${esc(o.t)}</b><small>${esc(o.k)}</small></a></li>`).join(''):'<li class="meta" style="padding:10px 12px">Nessun risultato.</li>'};
+ res.innerHTML=hits.length?hits.map(o=>`<li><a href="${o.u?esc(o.u)+'" target="_blank" rel="noopener':'#'+o.h}"><b>${esc(o.t)}</b><small>${esc(o.k)}</small></a></li>`).join(''):'<li class="meta" style="padding:10px 12px">Nessun risultato.</li>'};
 q.addEventListener('input',search);
+
+/* ---------- dispense (lista aggiornata da sola dal Drive, vedi dispense/aggiorna.mjs) ---------- */
+const MORD=['Italiano','Latino','Greco','Storia','Geostoria','Filosofia','Matematica','Fisica','Scienze','Inglese',"Storia dell'arte"];
+let DISP=[];const dS={c:null,i:null,q:'',m:''};
+const kb=b=>b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const durl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+const dtag=d=>/^dispensa completa/i.test(d)?'':/eserciz/i.test(d)?'Esercizi':/ripasso/i.test(d)?'Ripasso':/approfond/i.test(d)?'Approfondimento':/supporto|glossario/i.test(d)?'Supporto':'';
+const dparse=n=>{const b=n.replace(/\.pdf$/i,''),m=b.match(/^(\d+)([a-z]?)\s*-\s*(.*)$/i);return m?{num:m[1],sub:m[2].toLowerCase(),t:m[3]}:{num:'',sub:'',t:b}};
+const dmat=f=>f.p[2]==='Potenziamento'&&f.p[3]?f.p[3]:f.p[2];
+const dmine=()=>DISP.filter(f=>f.p[0]===dS.c&&f.p[1]===dS.i);
+const dday=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+function dseg(id,vals,cur,key){const el=$(id);el.innerHTML=vals.length>1?vals.map(v=>`<button type="button" aria-pressed="${v===cur}">${esc(v)}</button>`).join(''):'';
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{dS[key]=b.textContent;if(key==='i')localStorage.setItem('dispInd',dS.i);drender()})}
+function drender(){
+ const cs=[...new Set(DISP.map(f=>f.p[0]))].sort();
+ if(!cs.length){$('dMats').innerHTML='<p class="meta">Le dispense arrivano a breve.</p>';$('dNew').innerHTML='';return}
+ const myC={'1L':'1ª liceo','2L':'2ª liceo','3L':'3ª liceo','4L':'4ª liceo','5L':'5ª liceo'}[localStorage.getItem('sadCls')];
+ if(!cs.includes(dS.c))dS.c=cs.includes(myC)?myC:cs[cs.length-1];
+ const is=[...new Set(DISP.filter(f=>f.p[0]===dS.c).map(f=>f.p[1]))].sort();
+ const myI=localStorage.getItem('dispInd')||{C:'Classico',S:'Scientifico'}[localStorage.getItem('sadInd')];
+ if(!is.includes(dS.i))dS.i=is.includes(myI)?myI:is[0];
+ dseg('dCls',cs,dS.c,'c');dseg('dInd',is,dS.i,'i');
+ const all=dmine(),q=norm(dS.q.trim()),words=q?q.split(/\s+/):[],hay=f=>norm(f.n.replace(/\.pdf$/i,'')+' '+dmat(f)+' '+dtag(f.d)+' '+(f.d||'')),hit=f=>words.every(w=>hay(f).includes(w));
+ const mats=[...new Set(all.map(dmat))].sort((a,b)=>(MORD.indexOf(a)<0?99:MORD.indexOf(a))-(MORD.indexOf(b)<0?99:MORD.indexOf(b))||a.localeCompare(b));
+ if(dS.m&&!mats.includes(dS.m))dS.m='';
+ $('dMatF').innerHTML=mats.length>1?['',...mats].map(m=>`<button type="button" data-m="${esc(m)}" aria-pressed="${m===dS.m}">${m?esc(m):'Tutte'}</button>`).join(''):'';
+ $('dMatF').querySelectorAll('button').forEach(b=>b.onclick=()=>{dS.m=b.dataset.m;drender()});
+ const fs=dS.m?all.filter(f=>dmat(f)===dS.m):all;
+ const ms={};fs.forEach(f=>{const m=dmat(f);(ms[m]=ms[m]||{pot:f.p[2]==='Potenziamento',fs:[]}).fs.push(f)});
+ const ord=m=>{const i=MORD.indexOf(m);return i<0?99:i};
+ let out='',shown=0;
+ Object.keys(ms).sort((a,b)=>ord(a)-ord(b)||a.localeCompare(b)).forEach(m=>{
+  const g={};ms[m].fs.forEach(f=>{const p=dparse(f.n),k=p.num||p.t;(g[k]=g[k]||{main:null,xs:[]});if(p.sub||!p.num&&g[k].main)g[k].xs.push({f,p});else g[k].main={f,p}});
+  const rows=Object.keys(g).sort().map(k=>{const o=g[k];if(q&&!(o.main&&hit(o.main.f))&&!o.xs.some(x=>hit(x.f)))return'';
+   const main=o.main||o.xs.shift();if(!main)return'';const base=main.p.t;
+   const xs=o.xs.sort((a,b)=>a.p.sub.localeCompare(b.p.sub)).map(x=>{let l=x.p.t;if(l.toLowerCase().startsWith(base.toLowerCase()+', '))l=l.slice(base.length+2);l=l.charAt(0).toUpperCase()+l.slice(1);const t=dtag(x.f.d);
+    return`<a class="x" href="${durl(x.f.id)}" target="_blank" rel="noopener">${esc(l)}${t&&!norm(l).includes(norm(t).slice(0,6))?`<small>${t}</small>`:''}</a>`}).join('');
+   return`<li><a class="dtop" href="${durl(main.f.id)}" target="_blank" rel="noopener"><span class="no">${esc(main.p.num)}</span><span class="tt">${esc(base)}</span><span class="sz">${kb(main.f.s)}</span></a>${xs?`<div class="xs">${xs}</div>`:''}</li>`}).join('');
+  if(!rows)return;shown++;
+  out+=`<div class="mat"><div class="mat-h"><h3>${ms[m].pot?'<small>Potenziamento</small>':''}${esc(m)}</h3><span class="meta">${ms[m].fs.length} file</span></div><ol class="tops">${rows}</ol></div>`});
+ let cnt=0;if(q)cnt=(out.match(/class="dtop"/g)||[]).length;
+ if(q&&!shown){const seen=new Set(),other=DISP.filter(f=>hit(f)&&!(f.p[0]===dS.c&&f.p[1]===dS.i&&(!dS.m||dmat(f)===dS.m))).filter(f=>{const k=dmat(f)+f.n;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
+  $('dCount').textContent='';
+  $('dMats').innerHTML=other.length?`<div class="dnew" style="grid-column:1/-1"><p class="h5">Nessun risultato ${dS.m?'in '+esc(dS.m):'qui'}, ma l'ho trovato altrove</p><ul>${other.map(f=>`<li><a href="${durl(f.id)}" target="_blank" rel="noopener"><small>${esc(f.p[0]+' · '+f.p[1]+' · '+dmat(f))}</small><b>${esc(dparse(f.n).t)}</b><span class="meta">${kb(f.s)}</span></a></li>`).join('')}</ul></div>`
+   :`<p class="meta" style="grid-column:1/-1">Nessuna dispensa trovata per «${esc(dS.q)}». Prova con una parola sola, per esempio il nome dell'autore.</p>`;
+  $('dNew').innerHTML='';return}
+ $('dCount').textContent=q?(cnt===1?'1 argomento trovato':cnt+' argomenti trovati')+(dS.m?' in '+dS.m:''):'';
+ $('dMats').innerHTML=out;
+ if(q||dS.m){$('dNew').innerHTML='';return}
+ const seen=new Set(),rec=fs.filter(f=>!dparse(f.n).sub).sort((a,b)=>b.t.localeCompare(a.t)).filter(f=>{const k=dmat(f)+f.n;if(seen.has(k))return false;seen.add(k);return true});
+ const fresh=rec.filter(f=>Date.now()-new Date(f.t)<14*864e5),list=(fresh.length?fresh:rec).slice(0,innerWidth<640?4:6);
+ $('dNew').innerHTML=list.length?`<div class="dnew"><p class="h5">${fresh.length?'Novità delle ultime due settimane':'Ultime dispense'}</p><ul>${list.map(f=>`<li><a href="${durl(f.id)}" target="_blank" rel="noopener"><small>${esc(dmat(f))}</small><b>${esc(dparse(f.n).t)}</b><span class="meta" style="white-space:nowrap">${dday(f.t)}</span></a></li>`).join('')}</ul></div>`:''}
+$('dQ').addEventListener('input',e=>{dS.q=e.target.value;drender()});
+$('dQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('repLink').onclick=e=>{e.preventDefault();$('repBtn').click()};
+window.addEventListener('sad:me',()=>{dS.c=dS.i=null;if(DISP.length)drender()});
+fetch('dispense.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DISP=(j.files||[]).filter(f=>f&&f.id&&Array.isArray(f.p)&&f.p.length>=3);drender();
+ const seen=new Set();DISP.forEach(f=>{const p=dparse(f.n),k=dmat(f)+f.n;if(seen.has(k))return;seen.add(k);IDX.push({t:p.t,k:'Dispense · '+f.p[0]+' · '+dmat(f),h:'dispense',u:durl(f.id),s:norm(p.t+' '+dmat(f)+' dispense appunti')})})})
+ .catch(()=>{$('dMats').innerHTML='<p class="meta">Non riesco a caricare le dispense: controlla la connessione e riprova.</p>'});
+window.SAD_DISP=()=>({files:dmine(),cls:dS.c,ind:dS.i,mat:f=>dmat(f),title:n=>dparse(n).t});
+
 
 /* ---------- pannelli e menu ---------- */
 const nav=$('nav'),burger=$('burger'),sP=$('sPanel'),lP=$('lPanel'),sB=$('sBtn'),lB=$('lBtn');
@@ -915,7 +1057,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 document.addEventListener('click',e=>{if(!e.target.closest('.top'))closeAll()});
 
 /* ---------- navigazione a pagine ---------- */
-const PAGES=['home','votazioni','proposte','giornale','eventi','programma'];
+const PAGES=['home','votazioni','proposte','dispense','giornale','eventi','programma'];
 const route=()=>{const h=location.hash.slice(1);const p=h==='contatti'?'eventi':PAGES.includes(h)?h:'home';
  PAGES.forEach(x=>$('v-'+x).hidden=x!==p);
  nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -954,6 +1096,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|clau
   setInterval(()=>{if(document.visibilityState==='visible')check()},6e5);})();
 }
 </script>
-<script type="module" src="fb.js?v=20261219163715"></script>
+<script type="module" src="fb.js?v=20261221123945"></script>
 </body>
 </html>
