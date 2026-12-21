@@ -38,5 +38,6 @@ Controllare le pagine da telefono (360 px) e computer, tema chiaro e scuro, senz
 - Fonte: cartella pubblica «Dispense pronte» del Drive «Appunti Ficino» (id 11j20ohk15lTMcixI0edMsTo0CvqqEOym). Struttura: Classe > Classico|Scientifico > Materia (> Potenziamento > lingua) > "NN - Argomento.pdf", materiali collegati "NNb - ...".
 - `dispense.json` è generato da `.github/workflows/dispense.yml` (ogni ora, 6-21 UTC) con `dispense/aggiorna.mjs`, che usa il segreto FIREBASE_SA con scope drive.readonly. Legge SOLO la cartella pubblica: le cartelle private (foto, gestione) non vanno mai linkate né elencate.
 - Le dispense non dicono chi le ha scritte: non mostrare mai autori o proprietari dei file.
+- Classico e scientifico sono una classe unita: sul sito le materie comuni e il potenziamento si vedono in tutte e due le sezioni anche se nel Drive sono in una sola (SPLIT = Latino, Greco, Matematica, Fisica).
 - Firestore: `helpers/{uid}` (chi si offre per caricare gli appunti: cls, ind, mat, email; lo leggono solo gli admin) e `reports/{id}` (segnalazioni di errori, solo admin). Nel pannello: box #dispAdm.
 - Attenzione ai nomi di classe CSS: `.top` è l'header del sito, `.vote` la fascia del Programma. Le classi della pagina dispense iniziano con d (dtop, dnew, dq, dbar).

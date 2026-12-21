@@ -1,5 +1,5 @@
 // Copia offline delle pagine principali: il sito si apre anche senza rete.
-const C='sad-20261221123945';
+const C='sad-20261221183949';
 const FILES=['./','index.html','logo.webp','logo-s.webp','kensington-2025-26-n2.webp','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

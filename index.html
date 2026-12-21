@@ -17,7 +17,7 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://scuola-attiva-e-democratica.github.io/">
-<meta name="sad-version" content="20261221123945">
+<meta name="sad-version" content="20261221183949">
 <meta name="description" content="Lo spazio digitale degli studenti del Marsilio Ficino di Figline e Incisa Valdarno: votazioni, proposte, giornale, eventi e il programma dei rappresentanti.">
 <meta name="theme-color" content="#0066CC">
 <link rel="manifest" href="manifest.webmanifest">
@@ -993,7 +993,11 @@ const durl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view'
 const dtag=d=>/^dispensa completa/i.test(d)?'':/eserciz/i.test(d)?'Esercizi':/ripasso/i.test(d)?'Ripasso':/approfond/i.test(d)?'Approfondimento':/supporto|glossario/i.test(d)?'Supporto':'';
 const dparse=n=>{const b=n.replace(/\.pdf$/i,''),m=b.match(/^(\d+)([a-z]?)\s*-\s*(.*)$/i);return m?{num:m[1],sub:m[2].toLowerCase(),t:m[3]}:{num:'',sub:'',t:b}};
 const dmat=f=>f.p[2]==='Potenziamento'&&f.p[3]?f.p[3]:f.p[2];
-const dmine=()=>DISP.filter(f=>f.p[0]===dS.c&&f.p[1]===dS.i);
+// Classico e scientifico sono una classe unita: si dividono solo in queste materie. Tutto il resto
+// (materie comuni e potenziamento) si vede in tutte e due le sezioni, anche se nel Drive è caricato in una sola.
+const SPLIT=['Latino','Greco','Matematica','Fisica'];
+const dmine=()=>{const own=DISP.filter(f=>f.p[0]===dS.c&&f.p[1]===dS.i),k=f=>dmat(f)+'|'+f.n,have=new Set(own.map(k));
+ return own.concat(DISP.filter(f=>f.p[0]===dS.c&&f.p[1]!==dS.i&&!SPLIT.includes(dmat(f))&&!have.has(k(f))&&(have.add(k(f)),true)))};
 const dday=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
 function dseg(id,vals,cur,key){const el=$(id);el.innerHTML=vals.length>1?vals.map(v=>`<button type="button" aria-pressed="${v===cur}">${esc(v)}</button>`).join(''):'';
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{dS[key]=b.textContent;if(key==='i')localStorage.setItem('dispInd',dS.i);drender()})}
@@ -1096,6 +1100,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|clau
   setInterval(()=>{if(document.visibilityState==='visible')check()},6e5);})();
 }
 </script>
-<script type="module" src="fb.js?v=20261221123945"></script>
+<script type="module" src="fb.js?v=20261221183949"></script>
 </body>
 </html>
